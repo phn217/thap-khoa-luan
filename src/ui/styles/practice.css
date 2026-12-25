@@ -1,0 +1,19 @@
+/* Phòng hỏi. */
+.who { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 4px; }
+.teacher { display: block; flex: none; width: 76px; }
+.who b { display: block; font-size: 18px; }
+
+.ladder { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; margin: 0 0 20px; padding: 0; font-size: 13px; line-height: 18px; list-style: none; text-align: center; }
+.ladder li::before { content: ""; display: block; height: calc(10px + var(--step) * 9px); margin-bottom: 5px; border: 1.5px dashed var(--dash); background: var(--paper); }
+.ladder .passed::before { border: 1.5px solid var(--wood-edge); background: var(--wood); }
+.ladder .failed::before { border-color: var(--red); }
+.ladder [aria-current] { color: var(--red); font-weight: 700; }
+.ladder [aria-current]::before { border: 2.5px solid var(--red); }
+
+form + form { margin-top: 14px; }
+.explain { margin: 16px 0 0; padding: 2px 0 2px 16px; border-left: 4px solid var(--red); }
+.explain dt { font-weight: 700; }
+.explain dd { margin: 0 0 10px; }
+
+@media (max-width: 900px) { [data-page="practice"] .side { order: -1; padding-top: 16px; } }
+@media (max-width: 560px) { .ladder { font-size: 12px; } }

@@ -1,0 +1,27 @@
+/* Hai cột dưới tháp: đã có và còn thiếu, kẻ như trang vở chia đôi. */
+.findings { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; border-top: 1.5px solid var(--ink); }
+.findings section { padding: 12px 18px 12px 0; }
+.findings section + section { padding: 12px 0 12px 18px; border-left: 1.5px solid var(--margin-line); }
+.findings h2 { font-size: 19px; }
+.findings ul { margin: 0; padding: 0; list-style: none; }
+.findings section > ul > li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.findings li li { padding: 3px 0 3px 14px; font-size: 14px; line-height: 21px; }
+.findings li small { display: block; color: var(--ink-soft); }
+.findings .link { min-height: 0; padding: 4px 0; text-decoration: none; }
+.findings .link:hover { text-decoration: underline 1.5px; }
+.page-link { padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 14px/21px var(--sans); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.page-link:hover { color: var(--red); }
+.findings p { margin: 0; padding-left: 14px; font-size: 14px; line-height: 21px; }
+
+.evidence { display: block; width: 100%; padding: 2px 0; border: 0; background: none; color: var(--ink-soft); font: 400 14px/21px var(--sans); text-align: left; }
+.evidence b { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.evidence:hover b { color: var(--red); }
+
+.verdict { padding-left: 14px; border-left: 3px solid var(--red); color: var(--red); font: 300 17px/38px var(--hand); }
+.upload-line { margin-top: 16px; }
+.upload-line .link { vertical-align: baseline; }
+
+@media (max-width: 640px) {
+  .findings { grid-template-columns: 1fr; }
+  .findings section + section { padding-left: 0; border-left: 0; }
+}

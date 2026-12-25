@@ -1,0 +1,62 @@
+/* Tháp gỗ 3D và phần chi tiết của một khối. */
+.stage { position: relative; height: 440px; perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; }
+.stage:active { cursor: grabbing; }
+.scene, .block { position: absolute; transform-style: preserve-3d; }
+.scene { left: 50%; top: 70%; }
+.shadow { position: absolute; left: calc(var(--wide) / -2 - 90px); top: -210px; width: calc(var(--wide) + 180px); height: 420px; transform: rotateX(90deg); background: radial-gradient(closest-side, #35277a38, #35277a14 55%, transparent); }
+
+.block { left: 0; top: 0; transition: transform .6s cubic-bezier(.3, .9, .3, 1); cursor: pointer; }
+.block i {
+  position: absolute; display: grid; place-items: center; backface-visibility: hidden; font-style: normal;
+  border: 1px solid #a8702f66; background-color: var(--wood);
+  background-image: repeating-linear-gradient(2deg, transparent 0 8px, var(--grain) 8px 9px, transparent 9px 15px, var(--grain) 15px 16px);
+}
+.block .top { background-color: var(--wood-light); }
+.block .right, .block .left { background-color: var(--wood-dark); }
+.block .front { padding: 2px 5px; font: 600 13px/16px var(--sans); text-align: center; }
+.block .front span { text-wrap: balance; overflow-wrap: anywhere; }
+.block .front .cut { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); }
+.block .tight { font-size: 11px; line-height: 13px; }
+
+.empty i { border: 1.5px dashed var(--dash); background: #fbfcffd9; }
+.empty .top { background: #f1f4fdd9; }
+.empty .right, .empty .left, .partly .right { background: #e4e9f8d9; }
+.partly .front, .partly .top, .partly .back { border-color: #8a6a45; background-image: linear-gradient(90deg, transparent var(--done), #f4f6fdf2 var(--done)); }
+.partly .right { border: 1.5px dashed var(--dash); }
+.unproven i { border: 1.5px dashed #7a4d1c; background-image: none; background-color: #f0dcb9; }
+.unproven .right, .unproven .left { background-color: #dcc090; }
+
+.block:focus-visible { outline: none; }
+.block:focus-visible .front { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* vòng bút đỏ quanh khối đang chọn */
+.marked .front::after { content: ""; position: absolute; inset: -7px -9px; border: 3px solid var(--red); border-radius: 47% 53% 50% 50% / 58% 50% 55% 48%; transform: rotate(-2deg); pointer-events: none; }
+.cracked .front::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%234b2a08' stroke-linejoin='round'%3E%3Cpath stroke-width='2.4' d='M70 0l-7 11 9 9-11 12 7 9-9 19'/%3E%3Cpath stroke-width='1.4' d='M72 20l13 6 5 11M61 32l-15 5-6 9-14 3M68 41l12 7'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%;
+}
+.drop-here i { background: #fff2a3; border: 2px solid var(--red); }
+
+[data-page="practice"] .legend { display: none; }
+.is-pulled .legend { visibility: hidden; } /* nhường chỗ cho khối vừa rút */
+.legend { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; margin: 0; font-size: 14px; text-align: center; }
+.legend b { display: inline-block; width: 18px; height: 13px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--wood-edge); background: var(--wood); }
+.legend .unproven { border: 1.5px dashed #7a4d1c; background: #f0dcb9; }
+.legend .partly { background: linear-gradient(90deg, var(--wood) 50%, #fff 50%); }
+.legend .empty { border: 1.5px dashed var(--dash); background: none; }
+
+.tasks { margin: 0; padding: 0; list-style: none; }
+.tasks li { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.tasks label { display: flex; flex: 1; gap: 10px; min-height: 40px; padding: 8px 0; cursor: pointer; }
+.tasks .cross { margin-top: 4px; }
+.tasks .evidence, .tasks small { flex: 0 0 100%; padding: 0 32px 8px 28px; color: var(--ink-soft); }
+.tasks :checked + span { color: var(--ink-soft); text-decoration: line-through; }
+.papers li { padding: 2px 0; overflow-wrap: anywhere; }
+.papers .link { min-height: 0; padding: 2px 0; font-weight: 400; }
+
+.steps-first { margin: 0; padding: 0; list-style: none; }
+.steps-first button { display: block; width: 100%; padding: 9px 0; border: 0; border-bottom: 1.5px solid var(--rule); background: none; text-align: left; }
+.steps-first button:hover { border-color: var(--red); }
+.steps-first small { display: block; font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) { .block { transition: none; } }

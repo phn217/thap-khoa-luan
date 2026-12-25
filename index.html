@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Trang chỉ được chạy mã của chính nó, và chỉ được gửi dữ liệu tới Gemini khi bạn nhờ AI. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data: blob:; style-src 'self'; style-src-attr 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Khóa luận của bạn dưới dạng một tòa tháp gỗ: tải tài liệu lên là biết đã có gì, còn thiếu gì, và được cô Hạnh hỏi thử trước ngày bảo vệ.">
+  <title>Tháp Khóa Luận</title>
+  <link rel="icon" href="src/ui/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/ui/styles/base.css">
+  <link rel="stylesheet" href="src/ui/styles/controls.css">
+  <link rel="stylesheet" href="src/ui/styles/tower.css">
+  <link rel="stylesheet" href="src/ui/styles/findings.css">
+  <link rel="stylesheet" href="src/ui/styles/rhythm.css">
+  <link rel="stylesheet" href="src/ui/styles/documents.css">
+  <link rel="stylesheet" href="src/ui/styles/practice.css">
+  <link rel="stylesheet" href="src/ui/styles/overlay.css">
+  <script type="module" src="src/ui/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header id="masthead" class="masthead"></header>
+    <section id="sheet" class="sheet" aria-live="polite" aria-label="Phiếu chấm"></section>
+    <main>
+      <div class="left">
+        <div id="tower" hidden>
+          <div class="stage"><div class="scene"><div class="shadow"></div></div></div>
+          <p class="legend">
+            <span><b class="solid"></b>Xong, có bằng chứng</span>
+            <span><b class="unproven"></b>Xong, thiếu bằng chứng</span>
+            <span><b class="partly"></b>Đang làm</span>
+            <span><b class="empty"></b>Chưa làm</span>
+          </p>
+          <p class="legend">Kéo để xoay. Bấm vào khối để xem. Thả file lên khối để làm bằng chứng.</p>
+          <p class="legend"><button type="button" class="link" data-click="block.open">Thêm khối</button></p>
+        </div>
+        <div id="left"></div>
+      </div>
+      <div id="side" class="side"><noscript>App này cần JavaScript để chạy. Bạn bật JavaScript rồi tải lại trang.</noscript></div>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+
+  <div class="corner">
+    <div id="message" role="status"></div>
+    <div id="timer" class="timer" hidden></div>
+  </div>
+  <div id="note" class="note" role="status" hidden></div>
+  <p class="drop-hint" aria-hidden="true">Thả lên một khối để làm bằng chứng, thả chỗ khác để cất vào Tài liệu</p>
+  <dialog id="dialog"><div id="dialog-body"></div><div id="dialog-message" role="status"></div></dialog>
+</body>
+</html>

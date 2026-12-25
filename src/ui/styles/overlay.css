@@ -1,0 +1,39 @@
+/* Những thứ nổi trên trang: hộp thoại, câu báo, đồng hồ, giấy nhắc, gợi ý khi kéo file. */
+dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 18px 26px 26px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: inherit; }
+dialog::backdrop { background: #35277a59; }
+.dialog-head { display: flex; gap: 20px; align-items: baseline; justify-content: space-between; }
+dialog p { margin: 0 0 8px; }
+#dialog-message { position: sticky; bottom: 0; }
+#dialog-message .message { justify-content: space-between; margin-top: 16px; }
+.preview { margin: 0; }
+.preview dt { margin-top: 12px; font-weight: 700; }
+.preview dd { margin: 0; }
+.preview ul { margin: 0; padding-left: 20px; }
+.preview li { padding: 2px 0; }
+.steps { margin: 0; padding-left: 22px; }
+.steps li { padding: 4px 0; }
+.steps label { display: block; margin-bottom: 8px; }
+
+.corner { position: fixed; left: 24px; bottom: 24px; z-index: 8; display: grid; gap: 10px; max-width: min(560px, calc(100vw - 48px)); justify-items: start; }
+#message { display: grid; gap: 10px; justify-items: start; }
+.message, .timer { display: flex; gap: 2px 18px; align-items: center; padding: 6px 18px; background: var(--ink); color: #fff; }
+.message p, dialog .message p { margin: 0; padding: 6px 0; }
+.message div { display: flex; flex: none; gap: 18px; align-items: center; }
+.message .cross, .message .link:hover, .timer .link:hover { color: #fff; }
+.message.error { background: var(--red); }
+.timer { flex-wrap: wrap; background: var(--paper); color: inherit; border: 1.5px solid var(--ink); }
+.timer .link:hover { color: var(--red); }
+.timer time { color: var(--red); font: 400 22px/44px var(--hand); }
+
+.note { position: fixed; right: 24px; bottom: 24px; z-index: 9; width: min(340px, calc(100vw - 32px)); padding: 18px 20px 12px; background: #fff2a3; box-shadow: 3px 5px 0 #35277a2e; transform: rotate(-1.2deg); }
+.note .teacher { position: absolute; right: 18px; top: -64px; width: 62px; z-index: -1; }
+.note p { margin: 0; color: var(--red); font: 300 16px/34px var(--hand); }
+.note .row { margin-top: 4px; }
+
+.drop-hint { position: fixed; inset: 16px auto auto 50%; z-index: 10; margin: 0; padding: 10px 20px; background: #fff2a3; font-weight: 600; transform: translateX(-50%); visibility: hidden; pointer-events: none; }
+[data-dragging] .drop-hint { visibility: visible; }
+
+@media (max-width: 640px) {
+  .message { flex-wrap: wrap; }
+  .message p { flex: 1 1 200px; }
+}

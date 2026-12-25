@@ -1,0 +1,3 @@
+# Giữ kiểu xuống dòng thống nhất, và không tính thư viện có sẵn vào thống kê ngôn ngữ của GitHub
+* text=auto eol=lf
+vendor/** linguist-vendored

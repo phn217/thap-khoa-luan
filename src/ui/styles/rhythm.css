@@ -1,0 +1,35 @@
+/* Biểu đồ 28 ngày, cây thước và nhật ký. */
+.days { position: relative; display: grid; grid-template-columns: repeat(28, 1fr); height: 152px; border-bottom: 2px solid var(--ink); }
+.days button { display: flex; align-items: flex-end; height: 100%; padding: 0 12%; border: 0; background: none; }
+.days i { width: 100%; height: calc(var(--units) * 19px); background: repeating-linear-gradient(112deg, var(--ink) 0 2px, transparent 2px 4.5px); transition: height .4s; }
+.days button:hover, .days [aria-pressed="true"] { background: #35277a14; }
+.days [aria-pressed="true"] { box-shadow: 0 5px 0 var(--red); }
+.days .off { background: repeating-linear-gradient(45deg, transparent 0 5px, var(--rule) 5px 6px); }
+.idle { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: var(--share); height: 62px; border: 2.5px solid var(--red); border-bottom: 0; border-radius: 14px 10px 0 0; pointer-events: none; }
+.idle b { color: var(--red); font: 300 15px/44px var(--hand); white-space: nowrap; }
+.axis { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 14px; }
+
+.ruler { position: relative; height: 46px; margin: 74px 0 60px; border: 1.5px solid var(--wood-edge); border-radius: 3px; background: repeating-linear-gradient(90deg, #7a4d1c 0 1.5px, transparent 1.5px var(--week)) 0 0 / 100% 14px no-repeat, var(--wood-light); }
+.tall-above { margin-top: 120px; }
+.tall-below { margin-bottom: 106px; }
+.ruler em { position: absolute; inset: auto 0 4px; color: #5b3a12; font: 400 13px/20px var(--sans); text-align: center; }
+.ruler span { position: absolute; left: var(--at); padding-left: 7px; border-left: 2px solid var(--red); font-size: 14px; line-height: 19px; white-space: nowrap; }
+.ruler .above { bottom: 100%; padding-bottom: calc(12px + var(--row) * 46px); }
+.ruler .below { top: 100%; padding-top: calc(12px + var(--row) * 46px); }
+.ruler .flip { left: auto; right: calc(100% - var(--at)); padding-right: 7px; padding-left: 0; border-right: 2px solid var(--red); border-left: 0; text-align: right; }
+
+.diary h4 { margin: 10px 0 0; font: 600 14px/21px var(--sans); }
+.diary ul { margin: 0; padding: 0; list-style: none; }
+.diary li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.diary small { color: var(--ink-soft); }
+.diary .cross { margin-left: auto; }
+
+.timers { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pairs { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 10px 0; }
+.pairs dt { font-weight: 700; }
+.pairs dd { margin: 0; }
+
+@media (max-width: 560px) {
+  .idle b { font-size: 11px; }
+  .ruler span { font-size: 13px; }
+}

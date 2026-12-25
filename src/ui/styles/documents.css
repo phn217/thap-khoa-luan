@@ -1,0 +1,24 @@
+/* Kệ tài liệu, trang bắt đầu. */
+.dropzone { display: block; margin: 4px 0 18px; padding: 26px 22px; border: 2px dashed var(--ink); border-radius: 5px; background: #ffffffb3; text-align: center; cursor: pointer; }
+.dropzone:hover, [data-dragging] .dropzone { border-color: var(--red); background: #fff; }
+.dropzone span { display: block; font-weight: 600; }
+.dropzone small { display: block; font-weight: 400; max-width: 56ch; margin: 4px auto 0; }
+
+.shelf { margin: 0 0 24px; padding: 0; list-style: none; border-top: 1.5px solid var(--rule); }
+.shelf li { display: flex; align-items: flex-start; border-bottom: 1.5px solid var(--rule); }
+.shelf li > button:first-child { flex: 1; padding: 11px 0; border: 0; background: none; font-weight: 400; text-align: left; }
+.shelf li > button:first-child:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.shelf [aria-pressed="true"] { box-shadow: -4px 0 0 var(--red); text-indent: 0; }
+.shelf [aria-pressed="true"] > * { margin-left: 12px; }
+.shelf b { overflow-wrap: anywhere; }
+.shelf small { display: block; }
+.shelf .cross { margin-top: 8px; }
+
+.peek { max-height: 340px; overflow: auto; padding: 14px 16px; border: 1.5px solid var(--rule); background: #fff; font-size: 14px; line-height: 22px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.stack:not(:has([value="file"]:checked)) .outline { display: none; }
+.stack .outline { margin: 0; padding: 18px 22px; font-size: 16px; }
+.templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 22px; margin-top: 4px; }
+.templates label { display: flex; gap: 10px; padding: 8px 0; cursor: pointer; }
+.templates b { display: block; }
+.templates span { font-size: 14px; line-height: 21px; }
